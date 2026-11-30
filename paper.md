@@ -791,7 +791,7 @@ Theorems A and C and Theorem B(i), (ii) hold at every $\delta>0$ and do not dist
 
 # Code and data {#p15.code .unnumbered}
 
-The code and data are archived at https://github.com/mik-tf/analytic-vectors-gaussian-growth (the archived DOI is added in version 1.0.1): the Lean files in `lean/`, the scripts that certify the numerical constants in `code/` and their outputs in `evidence/`. Every statement is proved in the text; the scripts check the numerical constants only.
+The code and data are archived at https://github.com/mik-tf/analytic-vectors-gaussian-growth (DOI: 10.5281/zenodo.24699270): the Lean files in `lean/`, the scripts that certify the numerical constants in `code/` and their outputs in `evidence/`. Every statement is proved in the text; the scripts check the numerical constants only.
 
 # Use of AI {#p15.ai .unnumbered}
 
