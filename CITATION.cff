@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Analytic vectors and Gaussian growth for g(Q)+g(P)"
+type: software
+authors:
+  - family-names: Perreault
+    given-names: Michaël
+    orcid: "https://orcid.org/0009-0003-0017-7658"
+    affiliation: "Independent researcher"
+version: "1.0"
+date-released: "2026-11-30"
+repository-code: "https://github.com/mik-tf/analytic-vectors-gaussian-growth"
+license: CC-BY-4.0
+keywords:
+  - analytic vectors
+  - Gaussian growth
+  - spectral measure
+  - moment radius
+  - Lean 4

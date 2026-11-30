@@ -1,0 +1,29 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "Analytic vectors and Gaussian growth for g(Q)+g(P)",
+  "creators": [
+    {
+      "name": "Perreault, Michaël",
+      "orcid": "0009-0003-0017-7658",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "description": "<p>Let [Q,P] = i, let ψ0 be the vacuum of one mode, and let A = g(Q) + g(P) with g(x) = x tanh(x/δ). We prove three things. First, ψ0 is an analytic vector of A for every δ > 0. Second, ψ0 lies in the domain of exp(TA) for every T < πδ/2, with an explicit bound whose leading term is 2T²; the spectral tail of A in the vacuum is therefore at most exponential at rate πδ. Third, the Gaussian bound ‖exp(tA)ψ0‖² ≤ exp(α + βt²) is equivalent to linear drift of the mean of |Q| in the tilted states, to a bound on a tilted-variance integral, and to finiteness of the moment radius R of the vacuum measure. We add, at the widths δn = sqrt(2n/π) with n ≤ 11, the model operator B = P + g(Q), whose Gaussian rate is sharp there, and a proof that the natural split of the problem into positive and negative frequencies fails there. One question stays open: the drift bound beyond t = πδ1/2 at the candidate width δ1 = sqrt(2/π). The archive also contains the Lean 4 formalisation of the scalar and real-variable steps of three statements, the scripts that certify the numerical constants and their archived outputs.</p>",
+  "keywords": [
+    "analytic vectors",
+    "Gaussian growth",
+    "spectral measure",
+    "moment radius",
+    "Lean 4"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mik-tf/analytic-vectors-gaussian-growth",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}
