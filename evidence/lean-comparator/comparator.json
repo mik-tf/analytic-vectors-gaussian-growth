@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "NoSmoothing.prop16b",
+    "NoSmoothing.prop16c",
+    "NoSmoothing.image_depth",
+    "NoSmoothing.order_gap",
+    "NoSmoothing.ConvexDrift.slope_bound",
+    "NoSmoothing.ConvexDrift.drift_bound",
+    "NoSmoothing.ConvexDrift.quad_to_linear",
+    "NoSmoothing.ConvexDrift.linear_to_quad"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "external_kernels": {"nanoda": ["nanoda_bin"]}
+}

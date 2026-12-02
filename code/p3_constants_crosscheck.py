@@ -3,8 +3,8 @@
 
 Recomputes, with mpmath at 60 digits (findroot for the critical points, plain float
 evaluation for the drift search), the constants certified with arb balls by
-p3_round5_checks.py --out. Prints text, each value rounded to the digits the note states.
-Usage: python3 -I p3_constants_crosscheck.py
+the round 5 checks script (option --out). Prints text, each value rounded to the digits the note states.
+Usage: python3 -I <this file>
 """
 import math
 from mpmath import mp, mpf, tanh, sech, findroot, pi, sqrt, log, polylog

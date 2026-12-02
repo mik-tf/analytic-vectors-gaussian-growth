@@ -1,6 +1,6 @@
 # No-smoothing note: Lean 4 formalisation, scope (b), partial
 
-Lean 4.36.0 with Mathlib v4.36.0 (same pin as `research/paper13-lean`). No `sorry`, no `native_decide`, no `admit`, no new axiom.
+Lean 4.36.0 with Mathlib v4.36.0. No `sorry`, no `native_decide`, no `admit`, no new axiom.
 `axioms.txt` is the output of `AxiomCheck.lean`: every main theorem depends only on propext, Classical.choice, Quot.sound.
 
 In the note these are Proposition 17 (Lean "Prop 16"), Theorem 13 (Lean "Thm 27") and Theorem 15 (Lean "Thm 23"); the Lean files formalise only the scalar and real-variable steps.
@@ -16,4 +16,4 @@ Build: `lake build` (modules `NoSmoothing.Uniqueness`, `NoSmoothing.Convexity`),
 
 ## Not done (left out, not sorried)
 
-Lemma 21, Lemma 24 and the m_inf sandwich are not in this commit: the work stopped at the context limit before they compiled. m_inf has no closed form (it is the maximum of 2u/(e^{2u}+1), about 0.278465); the sandwich would enter as the proved rational bound 2785/10000. Lemmas 21 and 24 need no constants.
+Lemma 7 and Lemma 10 of the paper (draft labels Lemma 21 and Lemma 24) and the m_inf sandwich are not formalised. m_inf has no closed form (it is the maximum of 2u/(e^{2u}+1), about 0.278465); the sandwich would enter as the proved rational bound 2785/10000. Lemmas 7 and 10 need no constants.

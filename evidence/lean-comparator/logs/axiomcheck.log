@@ -1,0 +1,8 @@
+'NoSmoothing.prop16b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoSmoothing.prop16c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoSmoothing.image_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoSmoothing.order_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoSmoothing.ConvexDrift.slope_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoSmoothing.ConvexDrift.drift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoSmoothing.ConvexDrift.quad_to_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoSmoothing.ConvexDrift.linear_to_quad' depends on axioms: [propext, Classical.choice, Quot.sound]

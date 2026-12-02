@@ -1,0 +1,61 @@
+COMPARATOR_HOST [removed]
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+COMPARATOR_START 2026-11-30T20:01:32Z
+Resolving dependencies
+Building Challenge
+⚠ [18250/18252] Built Challenge (95s)
+warning: Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean:28:8: declaration uses `sorry`
+warning: Challenge.lean:33:8: declaration uses `sorry`
+warning: Challenge.lean:37:8: declaration uses `sorry`
+warning: Challenge.lean:43:8: declaration uses `sorry`
+warning: Challenge.lean:58:8: declaration uses `sorry`
+warning: Challenge.lean:64:8: declaration uses `sorry`
+warning: Challenge.lean:72:8: declaration uses `sorry`
+warning: Challenge.lean:81:8: declaration uses `sorry`
+⚠ [18251/18252] Ran Challenge:irArts
+warning: Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (18252 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, NoSmoothing.prop16b, NoSmoothing.prop16c, NoSmoothing.image_depth, NoSmoothing.order_gap, NoSmoothing.ConvexDrift.slope_bound, NoSmoothing.ConvexDrift.drift_bound, NoSmoothing.ConvexDrift.quad_to_linear, NoSmoothing.ConvexDrift.linear_to_quad, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+⚠ [18250/18256] Replayed NoSmoothing.Uniqueness
+warning: NoSmoothing/Uniqueness.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18251/18256] Ran NoSmoothing.Uniqueness:irArts
+warning: NoSmoothing/Uniqueness.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18252/18256] Replayed NoSmoothing.Convexity
+warning: NoSmoothing/Convexity.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18253/18256] Ran NoSmoothing.Convexity:irArts
+warning: NoSmoothing/Convexity.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18254/18256] Built Solution (13s)
+Build completed successfully (18256 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, NoSmoothing.prop16b, NoSmoothing.prop16c, NoSmoothing.image_depth, NoSmoothing.order_gap, NoSmoothing.ConvexDrift.slope_bound, NoSmoothing.ConvexDrift.drift_bound, NoSmoothing.ConvexDrift.quad_to_linear, NoSmoothing.ConvexDrift.linear_to_quad, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+	Command being timed: "timeout 21600 nice -n 19 lake comparator --config comparator.json"
+	User time (seconds): 22.10
+	System time (seconds): 1.37
+	Percent of CPU this job got: 7%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:20.70
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 351748
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 24861
+	Voluntary context switches: 46678
+	Involuntary context switches: 442
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+COMPARATOR_RC=0
+COMPARATOR_END 2026-11-30T20:06:53Z

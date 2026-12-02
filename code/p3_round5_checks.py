@@ -6,7 +6,7 @@
     E(r, s) = E(s, r) and the g(P) term 2 Re int cosh(2sx) conj(phi_r) (g(P)phi)_r = D(s, r).
  3. Theorem 26 start value: int cosh(2Rx) |psi0(x - iR)|^2 dx = e^{2R^2}.
  4. Theorem 26 / Corollary 28 constants at delta_1: Gamma(T) and the drift constant.
-Usage: nice -n 19 python3 p3_round5_checks.py [--out FILE.json]
+Usage: nice -n 19 python3 <this file> [--out FILE.json]
 With --out, also runs the rigorous constants block (python-flint arb balls, section
 "rigorous" below) and writes it as JSON: every numeric constant the note's proofs use
 (sup|g'|, m_inf, m_0, delta_1, pi delta_1/2, the drift bounds 3.79 and 11.81).

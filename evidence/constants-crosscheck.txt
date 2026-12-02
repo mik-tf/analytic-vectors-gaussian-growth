@@ -1,0 +1,10 @@
+sup|g'|          = 1.1997 (<= 3/2: True)
+critical u       = 1.1997
+m_inf / delta    = 0.27846
+delta_1          = 0.79788
+pi delta_1 / 2   = 1.25331 (sqrt(pi/2) = 1.25331)
+pi delta_1 / 4   = 0.62666
+m_inf at delta_1 = 0.2222
+m_0              = 0.50747 (quadrature 0.50747)
+drift on [0,0.5] = 3.78
+drift on [0,1]   = 11.8
