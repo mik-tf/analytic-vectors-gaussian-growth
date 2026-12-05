@@ -2,7 +2,7 @@
 title: "Analytic vectors and Gaussian growth for $g(Q)+g(P)$"
 description: "For A = g(Q)+g(P) with g(x) = x tanh(x/delta), we prove that the vacuum is an analytic vector at every delta, that it lies in the domain of e^{TA} for T below pi delta/2 with an explicit bound, and that the Gaussian bound is equivalent to linear drift of the mean of |Q| and to finiteness of a moment radius."
 author: "Michaël Perreault"
-date: "2026-12-02"
+date: "2026-12-05"
 format: "article"
 toc: false
 header_footer_policy: "all"
@@ -19,7 +19,7 @@ header-includes:
 
 **Abstract.** Let $[Q,P]=i$, let $\psi_0$ be the vacuum of one mode, and let $A=g(Q)+g(P)$ with $g(x)=x\tanh(x/\delta)$. We prove three things. First, $\psi_0$ is an analytic vector of $A$ for every $\delta>0$. Second, $\psi_0$ lies in the domain of $e^{TA}$ for every $T<\pi\delta/2$, with an explicit bound whose leading term is $2T^2$; the spectral tail of $A$ in the vacuum is therefore at most exponential at rate $\pi\delta$. Third, the Gaussian bound $\|e^{tA}\psi_0\|^2\le e^{\alpha+\beta t^2}$ is equivalent to linear drift of the mean of $|Q|$ in the tilted states, to a bound on a tilted-variance integral, and to finiteness of the moment radius $R$ of the vacuum measure. We add, at the widths $\delta_n=\sqrt{2n/\pi}$ with $n\le11$, the model operator $B=P+g(Q)$, for which $\|e^{sB}\psi_0\|=e^{s^2+O(1+s)}$ there, and a proof that the natural split of the problem into positive and negative frequencies fails there. These results bear on the no-smoothing question, whether $R=\infty$ for every admissible $g$. At the candidate width $\delta_1=\sqrt{2/\pi}$ it stays open whether the drift stays linear for all $t$ (Lemma D); by the third result this is equivalent to $R<\infty$ there. It is proved on $[0,T]$ for each $T<\pi\delta_1/2$, with constants depending on $T$. Version 1.0.2 corrects one statement of version 1.0.1 and one bound in a proof; see the Version history.
 
-# Introduction {#p15.intro}
+# Introduction {#sec.intro}
 
 Let $[Q,P]=i$ on $L^2(\mathbb R)$, let $\psi_0(x)=\pi^{-1/4}e^{-x^2/2}$ be the vacuum, and let $g$ be real, even and smooth, with $c|x|-C\le g(x)\le C'(1+|x|)$ for some $c>0$, and such that $g(Q)+g(P)$ is essentially self-adjoint on $\mathcal S$. Write $A=g(Q)+g(P)$, and let $\mu$ be the spectral measure of $A$ in the state $\psi_0$. The moments $m_{2n}=\int\lambda^{2n}\,d\mu(\lambda)\in[0,\infty]$ define the radius
 $$R=\limsup_{n\to\infty}\Big(\frac{m_{2n}}{n!}\Big)^{1/n}.$$
@@ -29,7 +29,7 @@ This note studies one family, $g(x)=x\tanh(x/\delta)$ with $\delta>0$. Here $g$ 
 
 **Notation.** $\mathcal S$ is the Schwartz space and $A$ is the closure of $(g(Q)+g(P))|_{\mathcal S}$, which is self-adjoint and nonnegative (Lemma 0, Section 3). The Fourier transform is $\hat f(\xi)=\int f(x)e^{-ix\xi}dx$ and $\mathcal F f=(2\pi)^{-1/2}\hat f$ is unitary, with $\mathcal F g(Q)\mathcal F^{-1}=g(P)$ and $\mathcal F\psi_0=\psi_0$; hence $\mathcal F$ commutes with $A$. For a function $f$ analytic in a lower strip, $(e^{sP}f)(x)=f(x-is)$. We write $G(z)=\int_0^zg$, $w_k=-i\pi\delta(k+\tfrac12)$, $\kappa_k=\kappa_0(2k+1)$, $V=e^{iG(Q)}$, $B=P+g(Q)=V^{-1}PV$ and $h=V\psi_0$. Since $g\ge0$, $A\ge0$ (Lemma 0(e)) and $\mu$ lives on $[0,\infty)$. For a state $u$ we write $\langle g(Q)\rangle=\|g(Q)^{1/2}u\|^2/\|u\|^2$ and $\langle|Q|\rangle=\||Q|^{1/2}u\|^2/\|u\|^2$ (form sense). Since $\tanh<1$, $g\le|x|$, and $m_\infty:=\sup_x(|x|-g(x))=0.27846\,\delta$. Let $T_*=\sup\{T:\psi_0\in D(e^{TA})\}$. For $L>0$ with $\mu([0,L])>0$ put $\psi_L=\mathbf 1_{[0,L]}(A)\psi_0$, $u_L(t)=e^{tA}\psi_L$, $f_L(t)=\ln\|u_L(t)\|^2$, and let $\langle X\rangle_{L,t}$ be the mean of $X$ in the normalised state $u_L(t)/\|u_L(t)\|$ and $\mathrm{Var}_{L,t}(X)=\langle X^2\rangle_{L,t}-\langle X\rangle_{L,t}^2$. Fix $L_0$ with $\mu([0,L_0])\ge\tfrac12$; this $L_0$ is used throughout.
 
-# Main results {#p15.main}
+# Main results {#sec.main}
 
 All results are unconditional. Proofs are in Section 3; the number after each statement is the number of the proved statement.
 
@@ -46,7 +46,7 @@ For every $\delta>0$ and $0<a_0<\pi\delta/2$ let $K=2\max(1,\tan(a_0/\delta))(2/
 ```
 
 <!-- statement
-id: NS-TA
+id: thm-A
 label: PROVED
 -->
 
@@ -80,7 +80,7 @@ and $\langle|Q|\rangle_{L,t}\le L_0/2+m_\infty$ for $L<L_0$. Conversely, if $\la
 ```
 
 <!-- statement
-id: NS-TB
+id: thm-B
 label: PROVED
 -->
 
@@ -112,7 +112,7 @@ Under (b), $\|e^{tA}\psi_0\|^2\le e^{4at+2bt^2}$.
 ```
 
 <!-- statement
-id: NS-TC
+id: thm-C
 label: PROVED
 -->
 
@@ -146,13 +146,13 @@ for a family of weighted norms $\mathcal E(r,s)$ defined on lines beyond $\mathr
 ```
 
 <!-- statement
-id: NS-D
+id: open-D
 label: CONJECTURE
 -->
 
-# Proofs {#p15.proofs}
+# Proofs {#sec.proofs}
 
-## Self-adjointness {#p15.selfadj}
+## Self-adjointness {#sec.selfadj}
 
 ```{=latex}
 \setcounter{lemma}{-1}
@@ -172,7 +172,7 @@ $$\|A_0\psi\|\le\sqrt2\,\|H_{\mathrm{osc}}^{1/2}\psi\|\le\sqrt2\,\|H_{\mathrm{os
 ```
 
 <!-- statement
-id: NS-L0
+id: lem-0
 label: PROVED
 -->
 
@@ -199,7 +199,7 @@ Step 7 (positivity). For $\psi\in\mathcal S$, $\langle\psi,A_0\psi\rangle=\int g
 **Remark.** The proof uses only that $g$ is real and $C^1$ with $g'$ bounded, and, for (e), that $g\ge0$. Then $|g(x)|\le|g(0)|+c_1|x|$, Step 3 holds with $2(|g(0)|+c_1)$ in place of $\sqrt2$, and Steps 4 to 6 are unchanged (for $g$ not even, $g(P)=\mathcal F\tilde g(Q)\mathcal F^{-1}$ with $\tilde g(x)=g(-x)$, which has the same $c_1$ and $|\tilde g(0)|=|g(0)|$). Every such $g$ therefore gives an operator $g(Q)+g(P)$ that is essentially self-adjoint on $\mathcal S$ and on $\mathcal H$.
 
 
-## Moment criterion {#p15.moment}
+## Moment criterion {#sec.moment}
 
 ```{=latex}
 \setcounter{lemma}{0}
@@ -213,7 +213,7 @@ For $a>0$, $\langle\psi_0,e^{aA^2}\psi_0\rangle=\sum_na^nm_{2n}/n!\in[0,\infty]$
 ```
 
 <!-- statement
-id: NS-L1
+id: lem-1
 label: PROVED
 -->
 
@@ -227,7 +227,7 @@ $e^{a\lambda^2}=\sum a^n\lambda^{2n}/n!$ has nonnegative terms, so integration a
 \end{proof}
 ```
 
-## The modulus of $e^{iG}$ {#p15.modulus}
+## The modulus of $e^{iG}$ {#sec.modulus}
 
 ```{=latex}
 \setcounter{lemma}{1}
@@ -243,7 +243,7 @@ with $m_0=\int_{\pi/3}^{\pi/2}(-\ln\cos u-\ln2)\,du=0.50747$. If $\kappa_0$ is a
 ```
 
 <!-- statement
-id: NS-L2
+id: lem-2
 label: PROVED
 -->
 
@@ -274,7 +274,7 @@ If $\delta\le e$ and $|x|\ge x_Y:=\delta(1+\ln(2+Y))$, then $E(x,Y)\le1$.
 ```
 
 <!-- statement
-id: NS-L3
+id: lem-3
 label: PROVED
 -->
 
@@ -289,7 +289,7 @@ For the second claim put $\phi(x)=e^{2x/\delta}-1-2xY-Y^2$, so $E\le1$ iff $\phi
 \end{proof}
 ```
 
-## The model operator $B$ {#p15.model}
+## The model operator $B$ {#sec.model}
 
 ```{=latex}
 \setcounter{theorem}{3}
@@ -305,7 +305,7 @@ The vacuum measure $\mu_B$ of $B$ satisfies $\mu_B(\lambda>E)\le2e^{\pi^2\delta^
 ```
 
 <!-- statement
-id: NS-T4
+id: thm-4
 label: PROVED
 -->
 
@@ -336,7 +336,7 @@ In particular $\ln\|e^{sB}\psi_0\|^2=\ln N(s,0)=2s^2+O(1+s)$. So $c=1$ is the sh
 ```
 
 <!-- statement
-id: NS-P5
+id: prop-5
 label: PROVED
 -->
 
@@ -352,7 +352,7 @@ $N\le\pi^{-1/2}e^{Y^2+2C_1}\int e^{-x^2+2(Y-y)|x|}dx\le2e^{Y^2+(Y-y)^2+2C_1}$, f
 \end{proof}
 ```
 
-## The split route {#p15.split}
+## The split route {#sec.split}
 
 ```{=latex}
 \setcounter{proposition}{5}
@@ -369,7 +369,7 @@ Let $c_0=\sqrt2\,\pi^{1/4}$, so $\hat\psi_0(\xi)=c_0e^{-\xi^2/2}$, and $(\psi_0)
 ```
 
 <!-- statement
-id: NS-P6
+id: prop-6
 label: PROVED
 -->
 
@@ -385,7 +385,7 @@ label: PROVED
 \end{proof}
 ```
 
-## Analytic vector {#p15.analytic}
+## Analytic vector {#sec.analytic}
 
 ```{=latex}
 \setcounter{lemma}{6}
@@ -399,7 +399,7 @@ For $0\le b<\pi\delta/2$, $T(b):=\sup_{x\in\mathbb R}|\tanh((x-ib)/\delta)|=\max
 ```
 
 <!-- statement
-id: NS-L7
+id: lem-7
 label: PROVED
 -->
 
@@ -427,7 +427,7 @@ and for $0\le t<a_0/(eK)$, $\|e^{tA}\psi_0\|\le e^{a_0^2/2}/(1-eKt/a_0)$. Hence 
 ```
 
 <!-- statement
-id: NS-T8
+id: thm-8
 label: PROVED
 -->
 
@@ -446,7 +446,7 @@ Step 4 (iteration). $N_{a_0}(\psi_0)^2=\sup e^{r^2+s^2}$ over $|r|+|s|<a_0$, whi
 
 The same proof applies to every even $g$, real on $\mathbb R$ and analytic in a strip $|\mathrm{Im}\,z|<d$, with $|g(x-ir)|\le T(r)(|x|+|r|)$ for a function $T$ bounded on $[0,a_0]$, $a_0<d$; it does not use $\delta_1$. It settles the domain question $T_*>0$ at every $\delta$; what remains open is the growth rate as $t\to\infty$.
 
-## The tilted variance {#p15.tilted}
+## The tilted variance {#sec.tilted}
 
 ```{=latex}
 \setcounter{proposition}{8}
@@ -462,7 +462,7 @@ where $\mathrm{Var}_{L,t}(A)=\langle A^2\rangle_{L,t}-\langle A\rangle_{L,t}^2$.
 ```
 
 <!-- statement
-id: NS-P9
+id: prop-9
 label: PROVED
 -->
 
@@ -476,7 +476,7 @@ $f_L(t)=\ln\int_{[0,L]}e^{2t\lambda}d\mu(\lambda)$ for a finite measure on a com
 \end{proof}
 ```
 
-## The strip bound {#p15.strip}
+## The strip bound {#sec.strip}
 
 ```{=latex}
 \setcounter{lemma}{9}
@@ -492,7 +492,7 @@ and $\mathrm{Re}\,g(x-ir)\le|x|$ if $|r|\le\pi\delta/4$.
 ```
 
 <!-- statement
-id: NS-L10
+id: lem-10
 label: PROVED
 -->
 
@@ -526,7 +526,7 @@ $$2\,\mathrm{Re}\int\cosh(2sx)\,\overline{u(x-ir)}\,(A_Nu)(x-ir)\,dx=D_N(r,s)+D_
 ```
 
 <!-- statement
-id: NS-L11
+id: lem-11
 label: PROVED
 -->
 
@@ -556,7 +556,7 @@ with $c=\delta$, and $c=0$ if $T+\varepsilon<\pi\delta/4$. Hence $\mu(A>E)\le\|e
 ```
 
 <!-- statement
-id: NS-T12
+id: thm-12
 label: PROVED
 -->
 
@@ -580,7 +580,7 @@ Limit: for $K>0$ let $f_K(\lambda)=\min(e^{2T\lambda},K)$, bounded and continuou
 
 **Remarks.** (i) The exponent $2(T+\varepsilon)^2$ is the model value $2s^2$ of $\ln\|e^{sB}\psi_0\|^2$ (Proposition 5). Its leading term matches the model value; on a bounded range this says nothing about the large-$t$ growth, and the $(2/e)\ln(1/\varepsilon)$ term dominates near the end of the range. (ii) The proof uses only Lemma 10 and the strip of analyticity of $g$; it holds at every $\delta$ and does not distinguish $\delta_1$. (iii) It replaces the factorial loss of Theorem 8 (nested strips, Cauchy estimates) by an exact cancellation: $g(Q)$ raises the weight in $x$ at the rate at which the weight is spent, and $g(P)$, by Fourier invariance, does the same in the line parameter.
 
-## Drift and the domain of $e^{TA}$ {#p15.drift}
+## Drift and the domain of $e^{TA}$ {#sec.drift}
 
 ```{=latex}
 \setcounter{theorem}{12}
@@ -598,7 +598,7 @@ Hence the set of $T$ for which the drift bound holds on $[0,T]$ (some $a,b$, uni
 ```
 
 <!-- statement
-id: NS-T13
+id: thm-13
 label: PROVED
 -->
 
@@ -627,7 +627,7 @@ the minimum over $\varepsilon>0$ with $T'+\varepsilon<\pi\delta_1/2$, and $c$ as
 ```
 
 <!-- statement
-id: NS-C14
+id: cor-14
 label: PROVED
 -->
 
@@ -641,7 +641,7 @@ Theorem 12 bounds $\ln\|e^{T'A}\psi_0\|^2$ by $\Gamma(T')$; insert in Theorem 13
 \end{proof}
 ```
 
-## Equivalence {#p15.equiv}
+## Equivalence {#sec.equiv}
 
 ```{=latex}
 \setcounter{theorem}{14}
@@ -660,7 +660,7 @@ Under (b), $\|e^{tA}\psi_0\|^2\le e^{4at+2bt^2}$. Under (a), $m_{2n}\le e^\alpha
 ```
 
 <!-- statement
-id: NS-T15
+id: thm-15
 label: PROVED
 -->
 
@@ -684,7 +684,7 @@ label: PROVED
 
 **Consequence for Lemma D.** *Lemma D* is the open problem of Section 2: constants $a,b$ with $\int|x||u_L(t,x)|^2dx\le(a+bt)\|u_L(t)\|^2$ for every $L>0$ and $t\ge0$. For $L<L_0$ it follows from the case $L\ge L_0$: the spectrum of $u_L(t)$ lies in $[0,L_0]$, so $\int|x||u_L(t,x)|^2dx\le(L_0/2+m_\infty)\|u_L(t)\|^2$; and when $\psi_L=0$ the inequality reads $0\le0$. So Lemma D is statement (b) of Theorem 15. The model value is $b=1$, by matching $2t^2$ through $\|\cdot\|^2\le e^{4at+2bt^2}$; it is not a consequence of Proposition 5, which gives the norm asymptotics for $B$, not a drift bound for a tilted state of $A$. By Theorem 15, the negation of Lemma D (for some sequence $L_k,t_k$ the drift grows faster than linearly) holds if and only if $R=\infty$.
 
-## The candidate width {#p15.width}
+## The candidate width {#sec.width}
 
 ```{=latex}
 \setcounter{lemma}{15}
@@ -702,7 +702,7 @@ so $|E_j(x-iy)|\le4^j\cosh(x/\delta)^{2j}\le4^je^{2j|x|/\delta}$.
 ```
 
 <!-- statement
-id: NS-L16
+id: lem-16
 label: PROVED
 -->
 
@@ -737,7 +737,7 @@ so every lower-half-plane term is an entire function times a value of $v$ (or $v
 ```
 
 <!-- statement
-id: NS-P17
+id: prop-17
 label: PROVED
 -->
 
@@ -753,7 +753,7 @@ label: PROVED
 
 **Reading.** At $\delta_1$ every image pole is cancelled by a zero of $e^{iG}$ of higher order, and at no other $\delta>0$ are both mechanisms absent. This is the sense in which $\delta_1$ is the candidate width. It is a statement about the singularity calculus, not a proof of the Gaussian bound.
 
-# Prior work {#p15.prior}
+# Prior work {#sec.prior}
 
 The question, the class of symbols $g$ and the symbol $x\tanh(x/\delta)$ come from the author's earlier study [Per26a]. That study tests four smooth symbols numerically for one mode, singles out the widths with $\pi\delta^2/2$ a positive integer, the smallest being $\delta_1$, as candidate exceptions, and names a bound $\|e^{tA}\psi_0\|\le Ce^{ct^2}$ as what would decide them. It proves the case $R=\infty$ of Lemma 1. It proves nothing on analytic vectors of $g(Q)+g(P)$ or on the growth of $\|e^{tA}\psi_0\|$. A search of arXiv (math-ph, math.FA, math.SP, quant-ph; 2026-11-30) found Garg and Thangavelu [GT12] on analytic and entire vectors of the Schrödinger representation, Mnatsakanova, Salynskiy and Vernov [MSV11] on a regularity criterion for the canonical commutation relations via analytic vectors, and Zellner [Ze15] on analytic vectors for semibounded representations of oscillator groups. It found no result on analytic vectors of $g(Q)+g(P)$, on the growth of $\|e^{tA}\psi_0\|$, or on a drift criterion for it.
 
@@ -767,7 +767,7 @@ A search of Mathlib (master 98f3735; 2026-11-30) found `LinearPMap` adjoints and
 
 \newpage
 
-# Machine-checked statements {#p15.checked}
+# Machine-checked statements {#sec.checked}
 
 The following statements are machine-checked in Lean 4 (toolchain v4.36.0, Mathlib at commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842 from `lake-manifest.json`; the files `Uniqueness.lean` and `Convexity.lean` are in `lean/`). The Lean files formalise the scalar and real-variable steps of Proposition 17 and Theorems 13 and 15; the operator-theoretic steps are proved on paper.
 
@@ -789,19 +789,19 @@ The Lean names `prop16b` and `prop16c` refer to Proposition 17(b) and (c).
 
 The remaining statements are proved on paper in this note.
 
-# Limitations {#p15.limits}
+# Limitations {#sec.limits}
 
 Theorems A and C and Theorem B(i), (ii) hold at every $\delta>0$ and do not distinguish $\delta_1$; B(iii) is their case $\delta=\delta_1$. Theorem C is an equivalence: it proves neither side at $\delta_1$. The sharpness statement for $B$ and the failure of the split route (Proposition 6(b), (c)) are proved for $\delta_n$ with $n\le11$ only. The drift bound at $\delta_1$ is proved on $[0,T]$ for $T<\sqrt{\pi/2}$ and not beyond. The no-smoothing question for $g(x)=x\tanh(x/\delta)$ is open.
 
-# Code and data {#p15.code .unnumbered}
+# Code and data {#sec.code .unnumbered}
 
 The code and data are archived at https://github.com/mik-tf/analytic-vectors-gaussian-growth (DOI: 10.5281/zenodo.24699270): the Lean files in `lean/`, the scripts that certify the numerical constants in `code/` and their outputs in `evidence/`: `evidence/round5-checks.json` and `evidence/constants-crosscheck.txt` for the two scripts, and `evidence/lean-comparator/` for the Lean comparator check, which confirms that the eight Lean theorems of the table above prove exactly the statements in `Challenge.lean`, under the kernel nanoda and the default Lean kernel, with only the axioms `propext`, `Classical.choice` and `Quot.sound` (the files `Challenge.lean`, `Solution.lean` and `comparator.json`, a short `README.md`, and the logs `comparator.log`, `build.log` and `axiomcheck.log` in `evidence/lean-comparator/logs/`, with host names removed). Every statement is proved in the text; the scripts check the numerical constants only.
 
-# Use of AI {#p15.ai .unnumbered}
+# Use of AI {#sec.ai .unnumbered}
 
-Claude models by Anthropic (Opus and Sonnet) were used in November 2026, under the author's direction, for derivations, checks of the proofs, literature search and drafting.
+Claude Opus 5.5, Claude Sonnet 5.5 and Claude Fable 5.2 (Anthropic) were used in November and December 2026, under the author's direction, for derivations, checks of the proofs, literature search and drafting.
 
-# References {#p15.refs .unnumbered}
+# References {#sec.refs .unnumbered}
 
 [RS72] M. Reed and B. Simon, *Methods of Modern Mathematical Physics, Vol. I: Functional Analysis*, Academic Press, New York, 1972.
 
@@ -817,7 +817,9 @@ Claude models by Anthropic (Opus and Sonnet) were used in November 2026, under t
 
 [Per26a] M. Perreault, A one-mode quantization of the clock bound on a null cone, and its sensitivity to operator ordering, Zenodo, 2026, doi:10.5281/zenodo.24575468 (concept DOI, all versions).
 
-# Version history {#p15.hist .unnumbered}
+# Version history {#sec.hist .unnumbered}
+
+**Version 1.0.3 (5 December 2026).** Names and the Use of AI statement only. In `paper.md` the section anchors and the identifier lines in the source comments have neutral names; neither shows in the PDF. The two scripts in `code/` have new file names, and their code is unchanged: the script that writes `evidence/round5-checks.json` is now `code/constants_certificate.py`, and the script that prints `evidence/constants-crosscheck.txt` is now `code/constants_crosscheck.py`. The Use of AI statement now names the models and both months. No result changes: every statement, proof and constant is unchanged from version 1.0.2.
 
 **Version 1.0.2 (2 December 2026).** Versions 1.0 and 1.0.1 said, in Code and data and in the archive README, that the outputs of the scripts are in `evidence/` of the archive. The archive did not contain `evidence/`, so that statement was false for those versions, and it is withdrawn for them. From version 1.0.2 the statement holds: the archive contains `evidence/`, with the outputs of the two certificate scripts and the files and logs of the Lean comparator check. Host names are removed from the logs. Version 1.0.2 also names these files in Code and data, credits the earlier study that posed the no-smoothing question and singled out the widths with $\pi\delta^2/2$ a positive integer, the smallest being $\delta_1=\sqrt{2/\pi}$ [Per26a], and puts the concept DOI in the archive README. No result changes: no theorem, lemma, proposition or corollary differs from version 1.0.1 except in notation, and no constant in a statement differs. The notation changes avoid clashes with the radius $R$, with $N(Y,y)$ and with $h=V\psi_0$: $N$ is renamed $H_{\mathrm{osc}}$ and $h_k$ is renamed $\phi_k$ in the statement and proof of Lemma 0, and $R$ is renamed $\Lambda$ in the proof of Proposition 6(c) and $\rho_1$ in the proof of Theorem 12. Otherwise the text differs only in the additions named above, in wording, and in one bound of the proof of Proposition 6(c): version 1.0.1 bounded the vertical sides by $e^{-(R-a)^2/2+t^2/2+tR+C}$, which fails on the side $x=-R$ when $a<0$, where the Gaussian factor is $e^{-(R+a)^2/2}$; the bound is now written out as $e^{-(\Lambda-|a|)^2/2+t\Lambda+t^2+|b|t+C_1(t)}$, and the conclusion is unchanged. The proof of Theorem 15 now prints its part labels as written; the PDF of version 1.0.1 numbered them as a list, so they read (c), (d), (e) and (f) where the source says (a), (b), (a) and (d).
 

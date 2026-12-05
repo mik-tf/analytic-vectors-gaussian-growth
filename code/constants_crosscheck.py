@@ -3,7 +3,7 @@
 
 Recomputes, with mpmath at 60 digits (findroot for the critical points, plain float
 evaluation for the drift search), the constants certified with arb balls by
-the round 5 checks script (option --out). Prints text, each value rounded to the digits the note states.
+constants_certificate.py (option --out). Prints text, each value rounded to the digits the note states.
 Usage: python3 -I <this file>
 """
 import math

@@ -1,6 +1,6 @@
 # Provenance
 
-Paper: "Analytic vectors and Gaussian growth for g(Q)+g(P)", version 1.0.2, author Michaël Perreault. Dates are local time (UTC-5). Commit hashes are those of the working repository, which is private and not part of this archive.
+Paper: "Analytic vectors and Gaussian growth for g(Q)+g(P)", version 1.0.3, author Michaël Perreault. Dates are local time (UTC-5). Commit hashes are those of the working repository, which is private and not part of this archive.
 
 ## Timeline
 
@@ -29,6 +29,7 @@ Paper: "Analytic vectors and Gaussian growth for g(Q)+g(P)", version 1.0.2, auth
 | 2026-11-30 | Independent review round 11 (diff e56245d..cee394f, heading keys) | cee394f |
 | 2026-11-30 | Version 1.0 released; version 1.0.1 adds the DOI | tags v1.0, v1.0.1 of the public repository |
 | 2026-12-01 | Version 1.0.2 drafted: `evidence/` in the archive, credit for the question, README DOI line; no result changes | the commit that adds this row |
+| 2026-12-05 | Version 1.0.3: names and the Use of AI statement only (neutral section anchors and identifier lines in `paper.md`, the two scripts in `code/` renamed, the statement names the models and both months); no result changes | the commit that adds this row |
 
 The review and check records, the prior-art search records and the source map are kept in the working repository and are not part of this archive. The certificate scripts and their archived outputs are in `code/` and `evidence/`.
 
@@ -38,12 +39,12 @@ The review and check records, the prior-art search records and the source map ar
 - [GT12] checked on 2026-11-30 against Crossref, DOI 10.1007/s00605-011-0286-4: title "On the structure of analytic vectors for the Schrödinger representation", Monatshefte für Mathematik, volume 167, pages 61-80, authors Garg and Thangavelu, first published online 2011-02-13. Matches the bibliography entry (the DOI landing page itself was not opened).
 - Prior work: the search record states each source, date, query count and finding. The Zulip search ran before 02:23 UTC on 2026-11-30 (the record file was committed at 02:23 UTC); the paper writes "2026-11-30 (UTC)" and the tool's note file keeps its own date line.
 - Machine-checked statements: `lean/README.md` and `lean/axioms.txt` (propext, Classical.choice, Quot.sound only); the comparator check and its logs are in `evidence/lean-comparator/`.
-- Scripts: `code/p3_round5_checks.py` and `code/p3_constants_crosscheck.py` certify the numerical constants; their outputs are archived in `evidence/`.
+- Scripts: `code/constants_certificate.py` and `code/constants_crosscheck.py` certify the numerical constants; their outputs are archived in `evidence/`.
 
 ## Authorship
 
 - The question comes from the author's own earlier work, A one-mode quantization of the clock bound on a null cone, and its sensitivity to operator ordering (doi:10.5281/zenodo.24575468), where it is the open question of Section 7. The idea of the note, its scope (unconditional results only; Theorem C as an equivalence, not a proof at the candidate width) and the choice to publish it as a separate note are the author's.
-- Derivations, proof checks, literature search, Lean code and drafting were done by Claude (Anthropic) under the author's direction, in November 2026. Independent reviewers, separate Claude sessions, wrote the eleven review rounds and the publication gate. The paper discloses this in its "Use of AI" section. Claude is not a named author.
+- Derivations, proof checks, literature search, Lean code and drafting were done by Claude Opus 5.5, Claude Sonnet 5.5 and Claude Fable 5.2 (Anthropic) under the author's direction, in November and December 2026. Independent reviewers, separate Claude sessions, wrote the review rounds and the publication gate. The paper discloses this in its "Use of AI" section. Claude is not a named author.
 - Named author: Michaël Perreault (ORCID 0009-0003-0017-7658). Consent to the text and to publication: the author's go for the first release is recorded (2026-11-30).
 - No other person's idea or text is used. Prior work by others is cited in the paper.
 
