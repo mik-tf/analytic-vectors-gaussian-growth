@@ -2,7 +2,7 @@
 title: "Analytic vectors and Gaussian growth for $g(Q)+g(P)$"
 description: "For A = g(Q)+g(P) with g(x) = x tanh(x/delta), we prove that the vacuum is an analytic vector at every delta, that it lies in the domain of e^{TA} for T below pi delta/2 with an explicit bound, and that the Gaussian bound is equivalent to linear drift of the mean of |Q| and to finiteness of a moment radius."
 author: "Michaël Perreault"
-date: "2026-12-05"
+date: "2026-12-20"
 format: "article"
 toc: false
 header_footer_policy: "all"
@@ -15,17 +15,21 @@ header-includes:
   - \newtheorem*{conjecture}{Open problem}
 ---
 
-*Corresponding author: Michaël Perreault, independent researcher, ORCID 0009-0003-0017-7658.*
+Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
-**Abstract.** Let $[Q,P]=i$, let $\psi_0$ be the vacuum of one mode, and let $A=g(Q)+g(P)$ with $g(x)=x\tanh(x/\delta)$. We prove three things. First, $\psi_0$ is an analytic vector of $A$ for every $\delta>0$. Second, $\psi_0$ lies in the domain of $e^{TA}$ for every $T<\pi\delta/2$, with an explicit bound whose leading term is $2T^2$; the spectral tail of $A$ in the vacuum is therefore at most exponential at rate $\pi\delta$. Third, the Gaussian bound $\|e^{tA}\psi_0\|^2\le e^{\alpha+\beta t^2}$ is equivalent to linear drift of the mean of $|Q|$ in the tilted states, to a bound on a tilted-variance integral, and to finiteness of the moment radius $R$ of the vacuum measure. We add, at the widths $\delta_n=\sqrt{2n/\pi}$ with $n\le11$, the model operator $B=P+g(Q)$, for which $\|e^{sB}\psi_0\|=e^{s^2+O(1+s)}$ there, and a proof that the natural split of the problem into positive and negative frequencies fails there. These results bear on the no-smoothing question, whether $R=\infty$ for every admissible $g$. At the candidate width $\delta_1=\sqrt{2/\pi}$ it stays open whether the drift stays linear for all $t$ (Lemma D); by the third result this is equivalent to $R<\infty$ there. It is proved on $[0,T]$ for each $T<\pi\delta_1/2$, with constants depending on $T$. Version 1.0.2 corrects one statement of version 1.0.1 and one bound in a proof; see the Version history.
+**Abstract.** Let $[Q,P]=i$, let $\psi_0$ be the vacuum of one mode, and let $A=g(Q)+g(P)$ with $g(x)=x\tanh(x/\delta)$. We prove three things. First, $\psi_0$ is an analytic vector of $A$ for every $\delta>0$. Second, $\psi_0$ lies in the domain of $e^{TA}$ for every $T<\pi\delta/2$, with an explicit bound whose leading term is $2T^2$; the spectral tail of $A$ in the vacuum is therefore at most exponential at rate $\pi\delta$. Third, the Gaussian bound $\|e^{tA}\psi_0\|^2\le e^{\alpha+\beta t^2}$ is equivalent to linear drift of the mean of $|Q|$ in the tilted states, to a bound on a tilted-variance integral, and to finiteness of the moment radius $R$ of the vacuum measure. We add, at the widths $\delta_n=\sqrt{2n/\pi}$ with $n\le11$, the model operator $B=P+g(Q)$, for which $\|e^{sB}\psi_0\|=e^{s^2+O(1+s)}$ there, and a proof that the natural split of the problem into positive and negative frequencies fails there. These results bear on the no-smoothing question, whether $R=\infty$ for every admissible $g$. At the candidate width $\delta_1=\sqrt{2/\pi}$ it stays open whether the drift stays linear for all $t$ (Lemma D); by the third result this is equivalent to $R<\infty$ there. It is proved on $[0,T]$ for each $T<\pi\delta_1/2$, with constants depending on $T$. The motivating no-smoothing question comes from the companion preprint [Per26a]. The primary technical contribution here is the Fourier-symmetric characteristic transport estimate of Theorem 12; the accompanying Lean 4 files formalize the scalar arithmetic of Proposition 17 and the real-variable convexity steps of Theorems 13 and 15, while the operator-theoretic and complex-analytic proofs are given on paper.
+
+**Keywords.** Analytic vectors; Gaussian growth; self-adjoint operators; Nelson's commutator theorem; characteristic transport estimates; moment radius; Lean 4.
+
+*Version 1.1, 2026-12-20. Concept DOI: https://doi.org/10.5281/zenodo.24699270. This work is licensed under CC BY 4.0; the accompanying code is MIT-licensed.*
 
 # Introduction {#sec.intro}
 
 Let $[Q,P]=i$ on $L^2(\mathbb R)$, let $\psi_0(x)=\pi^{-1/4}e^{-x^2/2}$ be the vacuum, and let $g$ be real, even and smooth, with $c|x|-C\le g(x)\le C'(1+|x|)$ for some $c>0$, and such that $g(Q)+g(P)$ is essentially self-adjoint on $\mathcal S$. Write $A=g(Q)+g(P)$, and let $\mu$ be the spectral measure of $A$ in the state $\psi_0$. The moments $m_{2n}=\int\lambda^{2n}\,d\mu(\lambda)\in[0,\infty]$ define the radius
 $$R=\limsup_{n\to\infty}\Big(\frac{m_{2n}}{n!}\Big)^{1/n}.$$
-By Lemma 1 below, $\langle\psi_0,e^{aA^2}\psi_0\rangle$ is finite for $a<1/R$ and infinite for $a>1/R$. We call the following the no-smoothing question; it asks whether $R=\infty$ for every such $g$, that is, whether the vacuum has finite exponential moment $\langle e^{aA^2}\rangle$ for no $a>0$. The question, in the form $R=\infty$, is a conjecture of the author's earlier study [Per26a] of a one-mode quantization of the clock bound on a null cone. There it comes from asking whether replacing $|x|$ by a smooth $g$ restores an operator inequality, and $x\tanh(x/\delta)$ is one of four smooth symbols tested numerically.
+By Lemma 1 below, $\langle\psi_0,e^{aA^2}\psi_0\rangle$ is finite for $a<1/R$ and infinite for $a>1/R$. We call the following the no-smoothing question; it asks whether $R=\infty$ for every such $g$, that is, whether the vacuum has finite exponential moment $\langle e^{aA^2}\rangle$ for no $a>0$. The question, in the form $R=\infty$, is a conjecture of the companion preprint [Per26a] on a one-mode quantization of the clock bound on a null cone. There it comes from asking whether replacing $|x|$ by a smooth $g$ restores an operator inequality, and $x\tanh(x/\delta)$ is one of four smooth symbols tested numerically.
 
-This note studies one family, $g(x)=x\tanh(x/\delta)$ with $\delta>0$. Here $g$ is analytic in the strip $|\mathrm{Im}\,z|<\pi\delta/2$ and has simple poles at $z=-i\pi\delta(k+\tfrac12)$ and $z=+i\pi\delta(k+\tfrac12)$, $k\ge0$. Put $\kappa_0=\pi\delta^2/2$ and $\delta_n=\sqrt{2n/\pi}$, so that $\kappa_0=n$ at $\delta=\delta_n$. The width $\delta_1=\sqrt{2/\pi}=0.79788\ldots$ is the smallest candidate width of [Per26a], and Proposition 17 shows it is the only $\delta>0$ at which two obstructions to continuing the positive-frequency part of a state into the lower half-plane are both absent (a branch point at each pole of $g$, and poles of a correction term that no zero cancels; Proposition 17 states both precisely). Nothing in this note proves the Gaussian bound for $A$ at $\delta_1$, and nothing disproves it. The function $x\tanh(x/\delta_1)$ is a candidate for a finite radius $R$, that is, for a negative answer to the no-smoothing question; this note neither confirms nor excludes it. Section 2 states the results: Theorems A and C and Theorem B(i), (ii) hold at every $\delta>0$, Theorem B(iii) is their case $\delta=\delta_1$, and the one missing step at $\delta_1$, linear drift for all $t\ge0$, is stated as an open problem, called Lemma D. Section 3 gives the proofs, Section 5 lists the statements checked in Lean, and Section 6 the limitations.
+This note studies one family, $g(x)=x\tanh(x/\delta)$ with $\delta>0$. Here $g$ is analytic in the strip $|\mathrm{Im}\,z|<\pi\delta/2$ and has simple poles at $z=-i\pi\delta(k+\tfrac12)$ and $z=+i\pi\delta(k+\tfrac12)$, $k\ge0$. Put $\kappa_0=\pi\delta^2/2$ and $\delta_n=\sqrt{2n/\pi}$, so that $\kappa_0=n$ at $\delta=\delta_n$. The width $\delta_1=\sqrt{2/\pi}=0.79788\ldots$ is the smallest candidate width of [Per26a], and Proposition 17 shows it is the only $\delta>0$ at which two obstructions to continuing the positive-frequency part of a state into the lower half-plane are both absent (a branch point at each pole of $g$, and poles of a correction term that no zero cancels; Proposition 17 states both precisely). None of Theorems A, B, and C distinguishes $\delta_1$; Lemma 16 and Proposition 17 analyze the lower-half-plane singularity cancellations at $\delta_1$ rather than proving Gaussian growth there: nothing in this note proves the Gaussian bound for $A$ at $\delta_1$, and nothing disproves it. The function $x\tanh(x/\delta_1)$ is a candidate for a finite radius $R$, that is, for a negative answer to the no-smoothing question; this note neither confirms nor excludes it. Section 2 states the results: Theorems A and C and Theorem B(i), (ii) hold at every $\delta>0$, Theorem B(iii) is their case $\delta=\delta_1$, and the one missing step at $\delta_1$, linear drift for all $t\ge0$, is stated as an open problem, called Lemma D. Section 3 gives the proofs, Section 5 lists the statements checked in Lean, and Section 6 the limitations.
 
 **Notation.** $\mathcal S$ is the Schwartz space and $A$ is the closure of $(g(Q)+g(P))|_{\mathcal S}$, which is self-adjoint and nonnegative (Lemma 0, Section 3). The Fourier transform is $\hat f(\xi)=\int f(x)e^{-ix\xi}dx$ and $\mathcal F f=(2\pi)^{-1/2}\hat f$ is unitary, with $\mathcal F g(Q)\mathcal F^{-1}=g(P)$ and $\mathcal F\psi_0=\psi_0$; hence $\mathcal F$ commutes with $A$. For a function $f$ analytic in a lower strip, $(e^{sP}f)(x)=f(x-is)$. We write $G(z)=\int_0^zg$, $w_k=-i\pi\delta(k+\tfrac12)$, $\kappa_k=\kappa_0(2k+1)$, $V=e^{iG(Q)}$, $B=P+g(Q)=V^{-1}PV$ and $h=V\psi_0$. Since $g\ge0$, $A\ge0$ (Lemma 0(e)) and $\mu$ lives on $[0,\infty)$. For a state $u$ we write $\langle g(Q)\rangle=\|g(Q)^{1/2}u\|^2/\|u\|^2$ and $\langle|Q|\rangle=\||Q|^{1/2}u\|^2/\|u\|^2$ (form sense). Since $\tanh<1$, $g\le|x|$, and $m_\infty:=\sup_x(|x|-g(x))=0.27846\,\delta$. Let $T_*=\sup\{T:\psi_0\in D(e^{TA})\}$. For $L>0$ with $\mu([0,L])>0$ put $\psi_L=\mathbf 1_{[0,L]}(A)\psi_0$, $u_L(t)=e^{tA}\psi_L$, $f_L(t)=\ln\|u_L(t)\|^2$, and let $\langle X\rangle_{L,t}$ be the mean of $X$ in the normalised state $u_L(t)/\|u_L(t)\|$ and $\mathrm{Var}_{L,t}(X)=\langle X^2\rangle_{L,t}-\langle X\rangle_{L,t}^2$. Fix $L_0$ with $\mu([0,L_0])\ge\tfrac12$; this $L_0$ is used throughout.
 
@@ -761,7 +765,7 @@ The framework used here is Nelson's theorem on analytic vectors [Ne59, RS75]. A 
 
 An arXiv search of semirelativistic Hamiltonians with $|x|$ and $|p|$ (2026-11-30) found spectral studies and no analytic-vector or semigroup-growth statements.
 
-A search of GitHub code and repositories (2026-11-30) found the formalisation of Nelson's theorem in leanprover-community/physlib (file `AnalyticVector/Nelson.lean`, master ef0190f). It proves the general statement for symmetric `LinearPMap` and contains nothing on $g(Q)+g(P)$.
+A search of GitHub code and repositories (2026-11-30) found the formalisation of Nelson's theorem in leanprover-community/physlib (its Nelson analytic-vector module at master ef0190f). It proves the general statement for symmetric `LinearPMap` and contains nothing on $g(Q)+g(P)$.
 
 A search of Mathlib (master 98f3735; 2026-11-30) found `LinearPMap` adjoints and self-adjointness and Hermite polynomials. It found no analytic vectors, no Nelson theorem, no unbounded functional calculus and no harmonic oscillator. A search of the Lean Zulip archive (messages to 25 October 2026; searched 2026-11-30 UTC) found no topic that treats analytic vectors of an operator.
 
@@ -769,9 +773,8 @@ A search of Mathlib (master 98f3735; 2026-11-30) found `LinearPMap` adjoints and
 
 # Machine-checked statements {#sec.checked}
 
-The following statements are machine-checked in Lean 4 (toolchain v4.36.0, Mathlib at commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842 from `lake-manifest.json`; the files `Uniqueness.lean` and `Convexity.lean` are in `lean/`). The Lean files formalise the scalar and real-variable steps of Proposition 17 and Theorems 13 and 15; the operator-theoretic steps are proved on paper.
+The following statements are machine-checked in Lean 4 (toolchain v4.36.0, Mathlib at commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842 from `lake-manifest.json`; the files `Uniqueness.lean` and `Convexity.lean` are in `lean/`). The Lean files formalise the scalar arithmetic of Proposition 17 and the real-variable convexity steps of Theorems 13 and 15; the operator-theoretic, spectral, and complex-analytic arguments (including Lemma 0, Theorems 4, 8, and 12, and Propositions 5, 6, and 9) are proved on paper.
 
-\begingroup\footnotesize
 | What Lean proves | Lean name |
 |:------------------------------------------|:-------------------------------|
 | Scalar step of Proposition 17(b): for $\delta>0$, $2/\delta$ is a positive integer multiple of $\pi\delta$ if and only if $1/\kappa_0$ is a positive integer | `prop16b` (`condB_iff`) |
@@ -781,7 +784,8 @@ The following statements are machine-checked in Lean 4 (toolchain v4.36.0, Mathl
 | Real-variable step of Theorem 13(a): for such $f$ and $E\ge0$, $-c\le f(0)$, $f(T')\le F$ and $0\le t\le T<T'$, $2E(t)\le(F+c)/(T'-T)$ | `ConvexDrift.drift_bound` |
 | Real-variable step of Theorem 15, (a) implies (b): for such $f$ with $f(t)\le\alpha+\beta t^2$, $2E(t)\le(\alpha+c+4\beta)+4\beta t$ | `ConvexDrift.quad_to_linear` |
 | Real-variable step of Theorem 15, (b) implies (a), and of Theorem 13(b): for such $f$ with $f(0)\le0$ and $E(t)\le2(a+bt)$, $f(t)\le4at+2bt^2$ | `ConvexDrift.linear_to_quad` |
-\endgroup
+
+: Machine-checked statements in Lean 4 covering the scalar arithmetic of Proposition 17 and the real-variable convexity steps of Theorems 13 and 15 (the operator-theoretic and complex-analytic proofs are given on paper).
 
 The Lean names `prop16b` and `prop16c` refer to Proposition 17(b) and (c).
 
@@ -793,13 +797,19 @@ The remaining statements are proved on paper in this note.
 
 Theorems A and C and Theorem B(i), (ii) hold at every $\delta>0$ and do not distinguish $\delta_1$; B(iii) is their case $\delta=\delta_1$. Theorem C is an equivalence: it proves neither side at $\delta_1$. The sharpness statement for $B$ and the failure of the split route (Proposition 6(b), (c)) are proved for $\delta_n$ with $n\le11$ only. The drift bound at $\delta_1$ is proved on $[0,T]$ for $T<\sqrt{\pi/2}$ and not beyond. The no-smoothing question for $g(x)=x\tanh(x/\delta)$ is open.
 
+# Concluding remarks {#sec.concluding}
+
+This note records partial progress on the no-smoothing question posed in the companion preprint [Per26a] for $A = g(Q) + g(P)$ with $g(x) = x\tanh(x/\delta)$. While Lemma 0 (Nelson's commutator theorem), Theorem 8 (nested-strip Cauchy estimates), and Theorem 15 (convexity of the log moment generating function and Chebyshev bounds) apply standard functional-analytic and convexity techniques, the primary technical contribution is the characteristic transport estimate of Theorem 12. Along the characteristic $r(t) = s(t) = \rho_1 - \theta_N t$, the weight gained by $g(Q)$ in $x$ and by $g(P)$ (via Fourier invariance) in the line parameter cancels exactly against the transport terms, yielding $T_* \ge \pi\delta/2$ and an exponential vacuum tail at rate $\pi\delta$.
+
+The target question of whether the moment radius $R$ is finite at the candidate width $\delta_1 = \sqrt{2/\pi}$ (Lemma D) remains open. None of Theorems A, B, and C distinguishes $\delta_1$; Lemma 16 and Proposition 17 explain why $\delta_1$ is the unique candidate where both lower-half-plane singularity mechanisms cancel, without establishing Gaussian growth there. The Lean 4 formalization (`lean/NoSmoothing/Uniqueness.lean` and `Convexity.lean`) covers the scalar arithmetic of Proposition 17 and the real-variable convexity steps of Theorems 13 and 15, while the operator-theoretic, spectral, and complex-analytic arguments in this note are proved on paper.
+
 # Code and data {#sec.code .unnumbered}
 
 The code and data are archived at https://github.com/mik-tf/analytic-vectors-gaussian-growth (DOI: 10.5281/zenodo.24699270): the Lean files in `lean/`, the scripts that certify the numerical constants in `code/` and their outputs in `evidence/`: `evidence/round5-checks.json` and `evidence/constants-crosscheck.txt` for the two scripts, and `evidence/lean-comparator/` for the Lean comparator check, which confirms that the eight Lean theorems of the table above prove exactly the statements in `Challenge.lean`, under the kernel nanoda and the default Lean kernel, with only the axioms `propext`, `Classical.choice` and `Quot.sound` (the files `Challenge.lean`, `Solution.lean` and `comparator.json`, a short `README.md`, and the logs `comparator.log`, `build.log` and `axiomcheck.log` in `evidence/lean-comparator/logs/`, with host names removed). Every statement is proved in the text; the scripts check the numerical constants only.
 
 # Use of AI {#sec.ai .unnumbered}
 
-Claude Opus 5.5, Claude Sonnet 5.5 and Claude Fable 5.2 (Anthropic) were used in November and December 2026, under the author's direction, for derivations, checks of the proofs, literature search and drafting.
+Claude Opus 5.5 (Anthropic), Claude Sonnet 5.5 (Anthropic) and Claude Fable 5.2 (Anthropic) were used in November and December 2026, under the author's direction, for derivations, checks of the proofs, literature search and drafting.
 
 # References {#sec.refs .unnumbered}
 
@@ -807,17 +817,19 @@ Claude Opus 5.5, Claude Sonnet 5.5 and Claude Fable 5.2 (Anthropic) were used in
 
 [RS75] M. Reed and B. Simon, *Methods of Modern Mathematical Physics, Vol. II: Fourier Analysis, Self-Adjointness*, Academic Press, New York, 1975.
 
-[Ne59] E. Nelson, Analytic vectors, *Ann. of Math.* **70** (1959), 572-615, doi:10.2307/1970331.
+[Ne59] E. Nelson, "Analytic vectors", *Ann. of Math.* **70** (1959), 572-615, doi:10.2307/1970331.
 
-[GT12] R. Garg and S. Thangavelu, On the structure of analytic vectors for the Schrödinger representation, *Monatsh. Math.* **167** (2012), 61-80, doi:10.1007/s00605-011-0286-4, arXiv:1006.3265.
+[GT12] R. Garg and S. Thangavelu, "On the structure of analytic vectors for the Schrödinger representation", *Monatsh. Math.* **167** (2012), 61-80, doi:10.1007/s00605-011-0286-4, arXiv:1006.3265.
 
-[MSV11] M. N. Mnatsakanova, S. G. Salynskiy and Yu. S. Vernov, Analytical vectors and a new criterion of regularity for representation of canonical commutation relations algebra, arXiv:1102.2417, PoS QFTHEP2010:047 (2011).
+[MSV11] M. N. Mnatsakanova, S. G. Salynskiy and Yu. S. Vernov, "Analytical vectors and a new criterion of regularity for representation of canonical commutation relations algebra", arXiv:1102.2417, PoS QFTHEP2010:047 (2011).
 
-[Ze15] C. Zellner, Complex semigroups for oscillator groups, arXiv:1506.06240, 2015.
+[Ze15] C. Zellner, "Complex semigroups for oscillator groups", arXiv:1506.06240, 2015.
 
-[Per26a] M. Perreault, A one-mode quantization of the clock bound on a null cone, and its sensitivity to operator ordering, Zenodo, 2026, doi:10.5281/zenodo.24575468 (concept DOI, all versions).
+[Per26a] M. Perreault, "A one-mode quantization of the clock bound on a null cone, and its sensitivity to operator ordering", Zenodo, 2026, doi:10.5281/zenodo.24575468 (concept DOI, all versions).
 
 # Version history {#sec.hist .unnumbered}
+
+**Version 1.1 (20 December 2026).** Standardized the Page-1 author/ORCID line, Keywords, and Version/DOI metadata; added a Pandoc table caption and a Concluding remarks section clarifying the companion preprint origin [Per26a], the distinction between standard methods and the Theorem 12 transport estimate, the singularity-cancellation scope of Lemma 16 and Proposition 17, and the boundary between the Lean 4 formalization and the paper proofs; normalized Reference title quoting and the Use of AI line; removed a bare external repository path in Prior work; and rebuilt the PDF. No mathematical statement, proof, constant, or Lean file changes.
 
 **Version 1.0.3 (5 December 2026).** Names and the Use of AI statement only. In `paper.md` the section anchors and the identifier lines in the source comments have neutral names; neither shows in the PDF. The two scripts in `code/` have new file names, and their code is unchanged: the script that writes `evidence/round5-checks.json` is now `code/constants_certificate.py`, and the script that prints `evidence/constants-crosscheck.txt` is now `code/constants_crosscheck.py`. The Use of AI statement now names the models and both months. No result changes: every statement, proof and constant is unchanged from version 1.0.2.
 

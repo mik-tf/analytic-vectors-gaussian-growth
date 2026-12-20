@@ -9,7 +9,7 @@
       "affiliation": "Independent researcher"
     }
   ],
-  "description": "<p>Let [Q,P] = i, let ψ0 be the vacuum of one mode, and let A = g(Q) + g(P) with g(x) = x tanh(x/δ). We prove three things. First, ψ0 is an analytic vector of A for every δ > 0. Second, ψ0 lies in the domain of exp(TA) for every T < πδ/2, with an explicit bound whose leading term is 2T²; the spectral tail of A in the vacuum is therefore at most exponential at rate πδ. Third, the Gaussian bound ‖exp(tA)ψ0‖² ≤ exp(α + βt²) is equivalent to linear drift of the mean of |Q| in the tilted states, to a bound on a tilted-variance integral, and to finiteness of the moment radius R of the vacuum measure. We add, at the widths δn = sqrt(2n/π) with n ≤ 11, the model operator B = P + g(Q), whose Gaussian rate is sharp there, and a proof that the natural split of the problem into positive and negative frequencies fails there. One question stays open: the drift bound beyond t = πδ1/2 at the candidate width δ1 = sqrt(2/π). The archive also contains the Lean 4 formalisation of the scalar and real-variable steps of three statements, the scripts that certify the numerical constants and their archived outputs. Version 1.0.2 corrects one statement of version 1.0.1 and one bound in a proof; see the Version history.</p>",
+  "description": "<p>Let [Q,P] = i, let ψ0 be the vacuum of one mode, and let A = g(Q) + g(P) with g(x) = x tanh(x/δ). Motivated by the no-smoothing question from the companion preprint (doi:10.5281/zenodo.24575468), we prove three things: first, ψ0 is an analytic vector of A for every δ > 0; second, by a Fourier-symmetric characteristic transport estimate (Theorem 12), ψ0 lies in the domain of exp(TA) for every T < πδ/2 with an explicit bound whose leading term is 2T², giving an exponential spectral tail at rate πδ; third, the Gaussian bound ‖exp(tA)ψ0‖² ≤ exp(α + βt²) is equivalent to linear drift of the mean of |Q| in the tilted states, to a bound on a tilted-variance integral, and to finiteness of the moment radius R. We add, at δn = sqrt(2n/π) with n ≤ 11, the model operator B = P + g(Q) with sharp Gaussian rate and a proof that the positive/negative frequency split fails there. The target question, whether R is finite at the candidate width δ1 = sqrt(2/π) (Lemma D), remains open; Lemma 16 and Proposition 17 analyze the lower-half-plane singularity cancellations that single out δ1 without resolving Gaussian growth there. The Lean 4 files in the archive formalize the scalar arithmetic of Proposition 17 and the real-variable convexity steps of Theorems 13 and 15, while the operator-theoretic and complex-analytic proofs are given on paper.</p>",
   "keywords": [
     "analytic vectors",
     "Gaussian growth",
@@ -18,7 +18,7 @@
     "Lean 4"
   ],
   "license": "cc-by-4.0",
-  "version": "1.0.3",
+  "version": "1.1",
   "related_identifiers": [
     {
       "identifier": "https://github.com/mik-tf/analytic-vectors-gaussian-growth",
